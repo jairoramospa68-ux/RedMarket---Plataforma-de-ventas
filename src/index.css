@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Obsidian & Graphite neutrals matching RedMarket dark backdrop */
+  --color-slate-50: #f9fafb;
+  --color-slate-100: #f3f4f7;
+  --color-slate-200: #e2e5ec;
+  --color-slate-300: #cbd0da;
+  --color-slate-400: #9ba1b0;
+  --color-slate-500: #73798a;
+  --color-slate-600: #505666;
+  --color-slate-700: #323642;
+  --color-slate-800: #21242c;
+  --color-slate-900: #111318;
+  --color-slate-950: #07080a;
+
+  /* Brushed Platinum Silver scale replacing neon cyan */
+  --color-cyan-50: #f8f9fb;
+  --color-cyan-100: #eef0f4;
+  --color-cyan-200: #dde1e8;
+  --color-cyan-300: #f1f3f6;
+  --color-cyan-400: #d5d9e2;
+  --color-cyan-500: #c0c6d3;
+  --color-cyan-600: #8d95a6;
+  --color-cyan-700: #5c6373;
+  --color-cyan-800: #272b36;
+  --color-cyan-900: #191c24;
+  --color-cyan-950: #13151b;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #07080a;
+  color: #f3f4f7;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0c10;
+}
+::-webkit-scrollbar-thumb {
+  background: #252832;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #383d4b;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
+

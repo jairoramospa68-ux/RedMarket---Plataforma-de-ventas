@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "WithdrawalRequest": {
+      "title": "Solicitud de Retiro",
+      "description": "Datos de una solicitud de retiro de fondos por parte de un vendedor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "ID personalizado de la solicitud (ej. RET-xxx)" },
+        "memberId": { "type": "string", "description": "ID del miembro que solicita" },
+        "memberName": { "type": "string", "description": "Nombre del miembro" },
+        "amount": { "type": "number", "description": "Monto solicitado" },
+        "date": { "type": "string", "format": "date-time", "description": "Fecha de la solicitud" },
+        "status": { "type": "string", "enum": ["En Espera", "Pendiente", "Aprobado", "Rechazado"] },
+        "bankInfo": { "type": "string", "description": "Información bancaria para el pago" },
+        "category": { "type": "string" },
+        "referenceNumber": { "type": "string" },
+        "processedAt": { "type": "string", "format": "date-time" },
+        "rejectionReason": { "type": "string" },
+        "promotedToFormalAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberId", "memberName", "amount", "date", "status", "bankInfo"]
+    },
+    "Order": {
+      "title": "Pedido de Venta",
+      "description": "Registro de un pedido de compra realizado por un cliente o vendedor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "ID del pedido (ej. PED-2026-xxx)" },
+        "date": { "type": "string", "format": "date-time" },
+        "clientName": { "type": "string" },
+        "clientPhone": { "type": "string" },
+        "clientAddress": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pendiente", "En proceso", "Despachado", "Recibido a Satisfacción", "Entregado"] },
+        "paymentMethod": { "type": "string" },
+        "shippingFee": { "type": "number", "description": "Costo adicional de envío/flete por margen o causa fortuita" },
+        "shippingReason": { "type": "string", "description": "Motivo del cobro de flete" },
+        "shippingFeePayer": { "type": "string", "enum": ["cliente", "vendedor"] },
+        "shippingStatus": { "type": "string", "enum": ["no_aplica", "pendiente_autorizacion", "autorizado", "rechazado"] },
+        "shippingAuthorizedAt": { "type": "string", "format": "date-time" },
+        "shippingAuthorizedBy": { "type": "string" }
+      },
+      "required": ["id", "date", "clientName", "clientPhone", "totalAmount", "sellerId", "sellerName", "status"]
+    },
+    "ProductCategory": {
+      "title": "Categoría General",
+      "description": "Categoría general de alto nivel que agrupa catálogos de productos (ej. Moda, Tecnología).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "ID único de la categoría" },
+        "name": { "type": "string", "maxLength": 80, "description": "Nombre de la categoría" },
+        "description": { "type": "string", "maxLength": 240, "description": "Descripción opcional de la categoría" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha de creación" }
+      },
+      "required": ["id", "name", "createdAt"]
+    },
+    "ProductCatalog": {
+      "title": "Catálogo de Productos",
+      "description": "Subdivisión o catálogo específico dentro de una categoría general (ej. Lociones Caballero dentro de Moda).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "ID único del catálogo" },
+        "categoryId": { "type": "string", "description": "ID de la categoría padre" },
+        "categoryName": { "type": "string", "maxLength": 80, "description": "Nombre de la categoría padre" },
+        "name": { "type": "string", "maxLength": 80, "description": "Nombre del catálogo" },
+        "description": { "type": "string", "maxLength": 240, "description": "Descripción opcional del catálogo" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha de creación" }
+      },
+      "required": ["id", "categoryId", "categoryName", "name", "createdAt"]
+    },
+    "ProfitRatesConfig": {
+      "title": "Configuración de Porcentajes de Comisión",
+      "description": "Porcentajes globales configurables por el administrador para distribución de utilidades.",
+      "type": "object",
+      "properties": {
+        "directSeller": { "type": "number", "description": "Porcentaje de venta directa" },
+        "level1": { "type": "number", "description": "Porcentaje para patrocinador nivel 1" },
+        "level2": { "type": "number", "description": "Porcentaje para patrocinador nivel 2" },
+        "admin": { "type": "number", "description": "Porcentaje utilidad administrador" },
+        "shippingTransfer": { "type": "number", "description": "Porcentaje fondo envíos y transferencias" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["directSeller", "level1", "level2", "admin", "shippingTransfer"]
+    },
+    "ReferralControlConfig": {
+      "title": "Control de Cupos de Referidos",
+      "description": "Límite máximo de referidos directos activos por vendedor configurable exclusivamente por el administrador (null = sin límite).",
+      "type": "object",
+      "properties": {
+        "maxReferralsPerSeller": { "type": ["number", "null"], "description": "Cupo máximo de referidos directos activos por vendedor (null para ilimitado)" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["maxReferralsPerSeller"]
+    },
+    "CommissionPlansConfig": {
+      "title": "Planes de Comisión por Producto",
+      "description": "Lista de planes de comisión configurables por el administrador (Plan 1, Plan 2, etc.) aplicables individualmente a cada producto.",
+      "type": "object",
+      "properties": {
+        "plans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "rates": { "$ref": "#/entities/ProfitRatesConfig" }
+            },
+            "required": ["id", "name", "rates"]
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["plans"]
+    }
+  },
+  "firestore": {
+    "withdrawals": {
+      "schema": "WithdrawalRequest",
+      "description": "Colección de todas las solicitudes de retiro."
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Colección de todos los pedidos de la plataforma."
+    },
+    "categories": {
+      "schema": "ProductCategory",
+      "description": "Colección de categorías generales de productos."
+    },
+    "catalogs": {
+      "schema": "ProductCatalog",
+      "description": "Colección de catálogos de productos organizados dentro de cada categoría general."
+    },
+    "settings": {
+      "schema": "ProfitRatesConfig",
+      "description": "Configuración global de la plataforma (porcentajes, planes de comisión y control de cupos)."
+    }
+  }
+}
